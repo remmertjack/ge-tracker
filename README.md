@@ -1,4 +1,4 @@
-# GE Tracker
+# GET
 
 A RuneLite plugin that appends every Grand Exchange fill to a local CSV file. Nothing is sent anywhere.
 

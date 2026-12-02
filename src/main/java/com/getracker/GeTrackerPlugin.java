@@ -29,7 +29,7 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @Slf4j
 @PluginDescriptor(
-	name = "GE Tracker",
+	name = "GET",
 	description = "Appends every Grand Exchange fill to a small local CSV",
 	tags = {"grand", "exchange", "ge", "flipping", "history", "csv"}
 )
