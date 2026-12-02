@@ -2,14 +2,8 @@ package com.getracker;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
-import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.ScheduledExecutorService;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
@@ -19,24 +13,25 @@ import net.runelite.api.GrandExchangeOffer;
 import net.runelite.api.GrandExchangeOfferState;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GrandExchangeOfferChanged;
-import net.runelite.client.RuneLite;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.config.RuneScapeProfileType;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.util.Filepath;
 
 @Slf4j
 @PluginDescriptor(
 	name = "GET",
+	internalName = "ge-tracker",
+	legacyDataDirectory = "ge-tracker",
 	description = "Appends every Grand Exchange fill to a small local CSV",
 	tags = {"grand", "exchange", "ge", "flipping", "history", "csv"}
 )
 public class GeTrackerPlugin extends Plugin
 {
 	private static final String GROUP = "getracker";
-	private static final File DIR = new File(RuneLite.RUNELITE_DIR, "ge-tracker");
 	/** Offer updates this soon after login describe things that happened while offline. */
 	private static final int LOGIN_BURST_TICKS = 2;
 
@@ -169,15 +164,11 @@ public class GeTrackerPlugin extends Plugin
 	{
 		try
 		{
-			Files.createDirectories(DIR.toPath());
-			Path file = DIR.toPath().resolve(name + ".csv");
-			List<String> lines = new ArrayList<>();
-			if (!Files.exists(file))
-			{
-				lines.add(OfferDiff.HEADER);
-			}
-			lines.add(row);
-			Files.write(file, lines, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+			Filepath dir = getPluginDirectory();
+			dir.createDirectories();
+			Filepath file = dir.joinSegment(name + ".csv");
+			String text = (file.exists() ? "" : OfferDiff.HEADER + "\n") + row + "\n";
+			file.write(text, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 		}
 		catch (IOException ex)
 		{

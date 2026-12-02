@@ -4,7 +4,7 @@ A RuneLite plugin that appends every Grand Exchange fill to a local CSV file. No
 
 ## Output
 
-One file per RuneScape profile: `~/.runelite/ge-tracker/<profile>.csv`, one line per fill.
+One file per RuneScape profile: `~/.runelite/plugin-data/ge-tracker/<profile>.csv`, one line per fill.
 
     t,placed,slot,side,item,qty,gp,tax,total,limit,offline
 
